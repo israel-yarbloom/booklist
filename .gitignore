@@ -1,0 +1,7 @@
+venv/
+.venv
+
+check_list.md
+.env
+__pycache__/
+.venv/
