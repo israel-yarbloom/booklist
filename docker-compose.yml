@@ -7,9 +7,9 @@ services:
       - "3306:3306"
     environment:
       MYSQL_DATABASE: smartbooking_db
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_USER: smartbooking
-      MYSQL_PASSWORD: smartbooking_israelyarblooms_dev
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
       - smartbooking_data:/var/lib/mysql
     healthcheck:
@@ -30,12 +30,12 @@ services:
       DB_HOST: mysql
       DB_PORT: 3306
       DB_USER: smartbooking
-      DB_PASSWORD: smartbooking_israelyarblooms_dev
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: smartbooking_db
       SERVER_HOST: 0.0.0.0
       SERVER_PORT: 8000
       DEBUG: "False"
-      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      SECRET_KEY: ${SECRET_KEY}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     depends_on:
