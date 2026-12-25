@@ -5,11 +5,11 @@ from datetime import datetime
 import enum
 
 class EventStatus(str, enum.Enum):
-    PENDING = "pending"  # ממתין - עדיין לא שולם/חתום סופית
-    CONFIRMED = "confirmed"  # אושר - חתום וסגור סופית
-    APPROVED = "approved"  # אושר - חתום וסגור סופית
-    REJECTED = "rejected"  # נדחה
-    CANCELLED = "cancelled"  # בוטל
+    PENDING = "pending"  # Waiting - not yet paid or signed
+    CONFIRMED = "confirmed"  # Confirmed - signed and closed
+    APPROVED = "approved"  # Approved - signed and closed
+    REJECTED = "rejected"  # Rejected
+    CANCELLED = "cancelled"  # Cancelled
 
 class Event(Base):
     __tablename__ = "events"
